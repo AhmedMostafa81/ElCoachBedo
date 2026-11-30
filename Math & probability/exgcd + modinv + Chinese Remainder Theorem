@@ -1,5 +1,3 @@
-
-
 ll ex_gcd(ll a, ll b, ll& x, ll& y) {
     if (b == 0) {
         x = 1;
@@ -11,34 +9,33 @@ ll ex_gcd(ll a, ll b, ll& x, ll& y) {
     x = y1;
     y = x1 - y1 * (a / b);
     return d;
-}
-
-
+} 
+ 
 ll mod_inv(ll a, ll m){
     ll x, y;
     ll g = ex_gcd(a, m, x, y);
     // we assume g is 1 (other wise no solution)
-    return (x%m + m)%m;
-
+    return (x%m + m)%m; 
 }
 
 struct Congruence {
     ll a, m;
 };
 
-ll chinese_remainder_theorem(vector<Congruence> const& congruences) {
-    // This assumes all modulos are coprime (otherwise no solution)
-    ll M = 1;
-    for (auto const& congruence : congruences) {
-        M *= congruence.m;
-    }
 
-    ll solution = 0;
-    for (auto const& congruence : congruences) {
-        long long a_i = congruence.a;
-        long long M_i = M / congruence.m;
-        long long N_i = mod_inv(M_i, congruence.m);
-        solution = (solution + a_i * M_i % M * N_i) % M;
+ll crt(vector<Congruence> const& cs) {
+    __int128 M = 1;
+    for (auto const& c : cs) {
+        M *= c.m;
+        // optionally: assert(M <= LLONG_MAX);
     }
-    return solution;
+    __int128 solution = 0;
+    for (auto const& c : cs) {
+        ll a  = ((c.a % c.m) + c.m) % c.m;
+        ll Mi = (ll)(M / c.m);
+        ll inv = mod_inv(Mi, c.m);
+        solution = (solution + (__int128)a * Mi % M * inv) % M;
+    }
+    ll res = (ll)(solution % M);
+    return (res % (ll)M + (ll)M) % (ll)M;
 }

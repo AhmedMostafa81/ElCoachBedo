@@ -21,6 +21,11 @@ ll mod_inv(ll a, ll m) {
     return norm(x, m);
 }
 
+struct Congruence {
+    ll a, m;
+};
+
+
 // Coprime. Requires all c.m > 0 and prod(c.m) <= LLONG_MAX.
 ll crt(vector<Congruence> const& cs) {
     __int128 M = 1;

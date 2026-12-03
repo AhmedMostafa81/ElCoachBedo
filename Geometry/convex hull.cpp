@@ -9,15 +9,15 @@ vector<Point<T>> convex_hull(vector<Point<T>> points){
     vector<Point<T>> hull;
 
     for (int _=0; _<2; ++_) {
-        int lowerLen = _ ? hull.size() : 1;
+        int lowerLen = hull.size() + 1;
         for(int i=0; i<(int)points.size(); i++){
-            while((int)hull.size() > lowerLen && sgn(cross(hull.back()-hull[(int)hull.size()-2], points[i]-hull[(int)hull.size()-2])) <= 0){
+            while((int)hull.size() > lowerLen && sgn(cross(hull.back()-hull[(int)hull.size()-2], points[i]-hull[(int)hull.size()-2])) <= 0){ // < 0 for colinear
                 hull.pop_back();
             }
             hull.push_back(points[i]);
         }
+        hull.pop_back();
         reverse(points.begin(), points.end());
     }
-    hull.pop_back();
     return hull;
 }

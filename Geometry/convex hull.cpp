@@ -18,6 +18,7 @@ vector<Point<T>> convex_hull(vector<Point<T>> points){
         }
         hull.pop_back();
         reverse(points.begin(), points.end());
-    }
+    } 
+    // if (hull.size() == 2 * (points.size() - 1)) return points; // add to include collinear
     return hull;
 }

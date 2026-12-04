@@ -186,6 +186,13 @@ fpt projection_point_line(Point<T> p, Point<T> a, Point<T> b){
     return fpt(x, y);
 }
 
+// reflection of point p across the line through a and b (a != b)
+template<class T>
+fpt reflect_point_line(Point<T> p, Point<T> a, Point<T> b){
+    fpt proj = projection_point_line(p, a, b);
+    return 2.0L * proj - fpt(p.X, p.Y);
+}
+
 fpt circumcenter(fpt p1, fpt p2, fpt p3){
     // MAKE SURE ALL 3 POINTS ARE NOT COLLINEAR (use on_line())
     fpt m1 = (p1 + p2)/2.0L;

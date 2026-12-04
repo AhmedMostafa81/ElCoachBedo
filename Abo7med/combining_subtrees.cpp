@@ -13,8 +13,8 @@ void dfs(int u) {
                 continue;
             }
             knap[i][j] = knap[i+1][j];
- 
             int v = adj[u][i];
+            // if v == p continue here
             for (int k=min(sz[v], j); k>=1 && amnt >= j - k; k--) {
                 knap[i][j] = max(knap[i][j], knap[i+1][j-k] + dp[v][k]);
             }

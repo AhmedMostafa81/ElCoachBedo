@@ -1,12 +1,12 @@
 const int INF = 2;
 
 // Finds solution for a linear system of equations mod p (p is prime)
-// Complexity: O(min(n, m) * n * m + min(n, m) * log(mod))
+// Complexity: O(min(n, m) * n * m + min(n, m) * log(p))
 // Returns:
-//   0   -> No solution
-//   1   -> Unique solution (stored in ans)
-//   INF -> Multiple solutions (one valid sample in ans; freeVariableCnt = number of free variables)
-//          Total solutions mod M (when mod is prime): fastPow(mod % M, freeVariableCnt, M)
+//   0   -> No solution (0 total solutions)
+//   1   -> Unique solution in ans (freeVariableCnt == 0; 1 total solution)
+//   INF -> Multiple solutions (one valid sample in ans; freeVariableCnt > 0)
+// Total solutions mod p (when consistent): fastPow(p, freeVariableCnt, p)
 int freeVariableCnt = 0;
 
 // DO NOT CALL WITH EMPTY a

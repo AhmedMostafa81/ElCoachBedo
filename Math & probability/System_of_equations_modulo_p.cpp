@@ -7,12 +7,18 @@ const int INF = 2;
 //   1   -> Unique solution in ans (freeVariableCnt == 0; 1 total solution)
 //   INF -> Multiple solutions (one valid sample in ans; freeVariableCnt > 0)
 // Total solutions mod p (when consistent): fastPow(p, freeVariableCnt, p)
+// Be careful of large modulos (> 1e9+7), because they may overflow, so cast to __int128 accordingly
 int freeVariableCnt = 0;
 
+ll fastPow(ll b, ll p, ll mod){
+    if(p == 0) return 1;
+    ll res = fastPow(b, p/2, mod);
+    return ((res*res)%mod * ((p&1) ? b%mod:1))%mod;
+}
 // DO NOT CALL WITH EMPTY a
 int gauss_mod(vector<vector<long long>> a, vector<long long>& ans, long long mod) {
-    int n = static_cast<int>(a.size());
-    int m = static_cast<int>(a[0].size()) - 1;
+    int n = (int)a.size();
+    int m = (int)a[0].size() - 1;
     freeVariableCnt = 0;
 
     for (int i = 0; i < n; ++i) {
@@ -38,14 +44,14 @@ int gauss_mod(vector<vector<long long>> a, vector<long long>& ans, long long mod
 
         long long inv_pivot = fastPow(a[row][col], mod - 2, mod);
         for (int j = col; j <= m; ++j) {
-            a[row][j] = static_cast<long long>(((__int128)a[row][j] * inv_pivot) % mod);
+            a[row][j] = a[row][j] * inv_pivot % mod;
         }
 
         for (int i = 0; i < n; ++i) {
             if (i != row && a[i][col] != 0) {
                 long long factor = a[i][col];
                 for (int j = col; j <= m; ++j) {
-                    long long prod = static_cast<long long>(((__int128)factor * a[row][j]) % mod);
+                    long long prod = factor * a[row][j] % mod;
                     long long val = a[i][j] - prod;
                     if (val < 0) val += mod;
                     a[i][j] = val;
@@ -65,7 +71,7 @@ int gauss_mod(vector<vector<long long>> a, vector<long long>& ans, long long mod
     for (int i = 0; i < n; ++i) {
         long long sum = 0;
         for (int j = 0; j < m; ++j) {
-            sum = static_cast<long long>((sum + (__int128)ans[j] * a[i][j]) % mod);
+            sum = (sum + ans[j] * a[i][j] % mod);
         }
         if (sum != a[i][m]) {
             freeVariableCnt = 0;

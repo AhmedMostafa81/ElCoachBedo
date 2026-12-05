@@ -1,12 +1,15 @@
-const int INF = 2;
 
-// Finds solution for a linear system of equations mod p (p is prime)
-// Complexity: O(min(n, m) * n * m + min(n, m) * log(p))
+// Finds solution for a linear system of equations 
+// Complexity: O(min(n, m) * n * m 
 // Returns:
 //   0   -> No solution (0 total solutions)
 //   1   -> Unique solution in ans (freeVariableCnt == 0; 1 total solution)
 //   INF -> Multiple solutions (one valid sample in ans; freeVariableCnt > 0)
 // To get free variable count, check the template with mod version
+
+const double EPS = 1e-9;
+const int INF = 2; // it doesn't actually have to be infinity or a big number
+
 
 int gauss (vector < vector<double> > a, vector<double> & ans) {
     int n = (int) a.size();

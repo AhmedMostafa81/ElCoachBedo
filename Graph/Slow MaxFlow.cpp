@@ -1,7 +1,7 @@
 // O(E * F), O(V * E^2)
 struct MaxFlow {
     static const int N = ;
-    std::vector<int> adj[N];
+    vector<int> adj[N];
     int n, c[N][N]{};
     MaxFlow(int n) : n(n){}
     int bfs(int s, int t, vector<int>& p) {

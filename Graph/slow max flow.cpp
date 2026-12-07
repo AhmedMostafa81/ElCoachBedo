@@ -1,88 +1,50 @@
-//    ->     max flow == min cut (edges have cost and i want to get minimum cost to disconnect src and sink)
-// maximum edge disjoint path (no two paths share the same edge)
-// maximum independent path (no two paths share the same edge or the same node) (add constraint on vertex)
+// O(E * F), O(V * E^2)
+struct MaxFlow {
+    static const int N = ;
+    std::vector<int> adj[N];
+    int n, c[N][N]{};
+    MaxFlow(int n) : n(n){}
+    int bfs(int s, int t, vector<int>& p) {
+        fill(p.begin(), p.end(), -1);
+        p[s] = -2;
+        queue<pair<int, int>> q;
+        q.emplace(s, 1e9);
 
-// minimum path cover (minimum number of paths that covers all graph without sharing edges) (DAG)
-//   = n - max_matching
+        while (!q.empty()) {
+            auto [x, f] = q.front();
+            q.pop();
 
-
-
-
-
-// slow max flow
-// O(V * E^2)
-
-#include<bits/stdc++.h>
-using namespace std;
-#define int long long
-#define AhmedPlusPlus ios::sync_with_stdio(0);cin.tie(0);cout.tie(0);
-#define hi cerr<<"HI\n";
-
-/*                        ->    NO CLEAN CODE HERE    <-                        */
-
-
-int n;
-vector<vector<int>> capacity(N , vector<int>(N));
-vector<vector<int>> adj(N);
-
-int bfs(int s, int t, vector<int>& parent) {
-    fill(parent.begin(), parent.end(), -1);
-    parent[s] = -2;
-    queue<pair<int, int>> q;
-    q.push({s, 1e9});
-
-    while (!q.empty()) {
-        int cur = q.front().first;
-        int flow = q.front().second;
-        q.pop();
-
-        for (int next : adj[cur]) {
-            if (parent[next] == -1 && capacity[cur][next]) {
-                parent[next] = cur;
-                int new_flow = min(flow, capacity[cur][next]);
-                if (next == t)
-                    return new_flow;
-                q.push({next, new_flow});
+            for (auto ch : adj[x])
+                if (p[ch] == -1 && c[x][ch]) {
+                    p[ch] = x;
+                    int nf = std::min(f, c[x][ch]);
+                    if (ch == t)
+                        return nf;
+                    q.emplace(ch, nf);
+                }
+        }
+        return 0;
+    }
+    long long max_flow(int s, int t) {
+        long long f = 0;
+        vector<int> p(n);
+        int nf;
+        while ((nf = bfs(s, t, p))) {
+            f += nf;
+            int x = t;
+            while (x != s) {
+                int y = p[x];
+                c[y][x] -= nf;
+                c[x][y] += nf;
+                x = y;
             }
         }
+        return f;
     }
 
-    return 0;
-}
-
-int maxflow(int s, int t) {
-    int flow = 0;
-    vector<int> parent(n);
-    int new_flow;
-
-    while (new_flow = bfs(s, t, parent)) {
-        flow += new_flow;
-        int cur = t;
-        while (cur != s) {
-            int prev = parent[cur];
-            capacity[prev][cur] -= new_flow;
-            capacity[cur][prev] += new_flow;
-            cur = prev;
-        }
-    }
-
-    return flow;
-}
-
-signed main() {
-/* ^^^ */    AhmedPlusPlus    /* ^^^ */
-
-//    ->> practice makes perfect
-
-    n = ;
-
-    int q;cin>>q;
-    while(q--){
-        int x,y,c;cin>>x>>y>>c;
+    void add_edge(int x, int y, int cap) {
         adj[x].push_back(y);
         adj[y].push_back(x);
-        capacity[x][y] = c;
+        c[x][y] = cap;
     }
-    cout << maxflow(S , T);
-
-}
+};

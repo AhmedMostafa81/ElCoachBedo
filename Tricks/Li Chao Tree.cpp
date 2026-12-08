@@ -16,4 +16,6 @@ struct LiChao {
         int mid = (l + r) / 2;
         return min(res, x <= mid ? query(x, 2*v, l, mid) : query(x, 2*v+1, mid+1, r));
     }
+    void add(ll k, ll m)  { add({k, m}, 1, 0, n - 1); }
+    ll query(int x)       { return query(x, 1, 0, n - 1); }
 };

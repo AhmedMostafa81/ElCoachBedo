@@ -32,7 +32,7 @@ struct NTT {
     int pr;
     int rts[MAXF + 1];
     int bitrev[MAXF];
-    ///at the beginning NTT.init(MOD,3) (preferably NTT.init(MOD, generate(MOD)))
+    //TODO: at the beginning NTT.init(MOD,3) (preferably NTT.init(MOD, generate(MOD)))
     int fpow(int a, int k, int p) {
         if (!k) return 1;
         int res = a, tmp = a;

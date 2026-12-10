@@ -23,7 +23,8 @@ One entry per idea. Keep each short enough to skim mid-contest.
     especially when the graph is too big or implicit to run flow or Kuhn on.
 - **Why it helps:** turns "build a matching" into "check a condition",
     and for structured graphs the condition becomes cheap:
-- **Intervals:** only contiguous ranges matter. Check for every a <= b that #{i : a <= l_i and r_i <= b} <= b - a + 1.
+- **Intervals:** only contiguous ranges matter.
+    Check for every a <= b that #{i : a <= l_i and r_i <= b} <= b - a + 1.
     This is also why "sort by deadline + priority queue" greedy works.
 - **Small left side (<= ~20):** loop over masks, compute the union of neighborhoods,
     check popcount(mask) <= |N(mask)|. Independent of the right side's size.
